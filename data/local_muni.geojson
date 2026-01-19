@@ -1,0 +1,253 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.0115586,
+          -12.1824534
+        ]
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "CASA DE LA JU AV. DEFENSO",
+        "Ubicacion": "SOTANO",
+        "Datos": "PLA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.0137833,
+          -12.1796526
+        ]
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "LOCAL CHORF AV. DEFENSO",
+        "Ubicacion": "1° PISO",
+        "Datos": "CHOI"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [],
+        "description": "Faltan coordenadas de Latitud y Longitud"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.0237357,
+          -12.1651759
+        ]
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "CASA DE LA C AV. JOSE OLA",
+        "Ubicacion": "1° PISO",
+        "Datos": "BIBLI"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.0030773,
+          -12.1736793
+        ]
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "CECOP AV. FERNAND",
+        "Ubicacion": "1° PISO",
+        "Datos": "PANA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.0074856,
+          -12.1843054
+        ]
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "PALACIO MU AV. CALLE OVALO",
+        "Ubicacion": "1° PISO",
+        "Datos": "SUBC"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [],
+        "description": "Faltan coordenadas de Latitud y Longitud"
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "EX HOGAR DE CALLE GENAR",
+        "Ubicacion": "FICALIA DE LA NACION",
+        "Datos": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [],
+        "description": "Faltan coordenadas de Latitud y Longitud"
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "EX HOGAR DE AV. CHORRIL",
+        "Ubicacion": "PARQUE EL MIRADOR",
+        "Datos": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.0255798,
+          -12.1693735
+        ]
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "ALMACEN CEI JR. CIPRIANO",
+        "Ubicacion": "1° PISO",
+        "Datos": "ALM"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [],
+        "description": "Faltan coordenadas de Latitud y Longitud"
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "ANEXO DEL A JR. CIPRIANO NICANOR RIVAS N°222-230",
+        "Ubicacion": "CHORRILLOS",
+        "Datos": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [],
+        "description": "Faltan coordenadas de Latitud y Longitud"
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "SERVICIOS PU JR. CIPRIANO",
+        "Ubicacion": "1° PISO",
+        "Datos": "SUBGERENCIA DE FLOTA Y MAESTRANZA - A"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [],
+        "description": "Faltan coordenadas de Latitud y Longitud"
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "ABASTOS AV. DEFENSO",
+        "Ubicacion": "1° PISO",
+        "Datos": "BASE DE LA SUBGERENCIA DE OPERACIONE"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.0094343,
+          -12.1908163
+        ]
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "ABASTOS DEL CADI CALLE SAN AL",
+        "Ubicacion": "1° PISO",
+        "Datos": "CENT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.0242279,
+          -12.1691552
+        ]
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "EX PALACIO N AV. DEFENSO",
+        "Ubicacion": "SOTANO",
+        "Datos": "SUE"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [],
+        "description": "Faltan coordenadas de Latitud y Longitud"
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "CENTRO MED AV. DEFENSORES DEL MORRO LOTE 11",
+        "Ubicacion": "MZ3",
+        "Datos": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [],
+        "description": "Faltan coordenadas de Latitud y Longitud"
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "ANEXO DEL A AV. DEL SOL",
+        "Ubicacion": "1° PISO",
+        "Datos": "PODER JUDICIAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [],
+        "description": "Faltan coordenadas de Latitud y Longitud"
+      },
+      "properties": {
+        "Capa": "LOCAL MUNIC",
+        "Nombre": "CEMENTERIO JR. CAMINO F",
+        "Ubicacion": "CEMENTERIO",
+        "Datos": ""
+      }
+    }
+  ]
+}

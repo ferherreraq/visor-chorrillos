@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visor Geográfico - Chorrillos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        #header {
+            background: linear-gradient(135deg, #e9ebed 0%, #28a9ee 100%);
+            color: rgb(11, 11, 11);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            position: relative;
+        }
+
+        #logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #logo-distrito {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        #header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        #search-container {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            max-width: 400px;
+            margin: 0 20px;
+            display: none;
+        }
+
+        #search-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        #search-btn {
+            background: white;
+            color: #3498db;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        #search-btn:hover {
+            background: #ecf0f1;
+            transform: scale(1.05);
+        }
+
+        #main-container {
+            display: flex;
+            height: calc(100vh - 70px);
+            position: relative;
+        }
+
+        #sidebar {
+            width: 320px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            z-index: 900;
+            transition: transform 0.3s;
+        }
+
+        #sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+
+        #toggle-sidebar {
+            position: absolute;
+            left: 320px;
+            top: 20px;
+            background: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+            z-index: 901;
+            transition: left 0.3s;
+        }
+
+        #sidebar.collapsed + #toggle-sidebar {
+            left: 0;
+        }
+
+        .layer-section {
+            padding: 20px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .layer-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .layer-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .layer-item:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+        }
+
+        .layer-item input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .layer-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .layer-item span {
+            flex: 1;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+
+        .service-controls {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .service-controls input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .service-controls button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .service-controls button:hover {
+            background: #2980b9;
+        }
+
+        #map {
+            flex: 1;
+            background: #e0f2f7;
+        }
+
+        #legend {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            max-width: 250px;
+            z-index: 800;
+        }
+
+        #legend h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid #ddd;
+        }
+
+        .info-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            min-width: 200px;
+            z-index: 800;
+            display: none;
+        }
+
+        .info-panel.active {
+            display: block;
+        }
+
+        .info-panel h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .info-panel p {
+            margin: 5px 0;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .map-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 800;
+        }
+
+        .map-btn {
+            background: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        .map-btn:hover {
+            background: #3498db;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.95);
+            padding: 20px 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            z-index: 2000;
+            display: none;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .popup-content {
+            font-size: 13px;
+        }
+
+        .popup-content h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .popup-content p {
+            margin: 4px 0;
+        }
+
+        @media (max-width: 768px) {
+            #sidebar {
+                width: 100%;
+                position: absolute;
+                height: 100%;
+            }
+
+            #toggle-sidebar {
+                left: 0;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <div id="logo-container">
+            <img src="escudo-logo.svg" alt="Logo Distrito de Chorrillos" id="logo-distrito">
+            <h1>
+                <i class="fas fa-map-marked-alt"></i>
+                Visor Geográfico
+            </h1>
+        </div>
+        <div id="search-container">
+            <input type="text" id="search-input" placeholder="Buscar ubicación...">
+            <button id="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+
+    <div id="main-container">
+        <div id="sidebar">
+            <div class="layer-section">
+                <h3><i class="fas fa-building"></i> Equipamiento Urbano</h3>
+                <div class="layer-item">
+                    <input type="checkbox" id="layer-building" checked>
+                    <i class="fas fa-school" style="color: #393f3e;"></i>
+                    <span>Locales Municipales</span>
+                </div>
+                <div class="layer-item">
+                    <input type="checkbox" id="layer-educacion" checked>
+                    <i class="fas fa-school" style="color: #e74c3c;"></i>
+                    <span>Centros Educativos</span>
+                </div>
+                <div class="layer-item">
+                    <input type="checkbox" id="layer-salud" checked>
+                    <i class="fas fa-hospital" style="color: #27ae60;"></i>
+                    <span>Centros de Salud</span>
+                </div>
+                <div class="layer-item">
+                    <input type="checkbox" id="layer-parques" checked>
+                    <i class="fas fa-tree" style="color: #16a085;"></i>
+                    <span>Parques y Áreas Verdes</span>
+                </div>
+                <div class="layer-item">
+                    <input type="checkbox" id="layer-deportes" checked>
+                    <i class="fas fa-futbol" style="color: #f39c12;"></i>
+                    <span>Instalaciones Deportivas</span>
+                </div>
+            </div>
+
+            <div class="layer-section">
+                <h3><i class="fas fa-shield-alt"></i> Seguridad Ciudadana</h3>
+                <div class="layer-item">
+                    <input type="checkbox" id="layer-camaras" checked>
+                    <i class="fas fa-video" style="color: #8e44ad;"></i>
+                    <span>Cámaras de Seguridad</span>
+                </div>
+                <div class="layer-item">
+                    <input type="checkbox" id="layer-comisarias">
+                    <i class="fas fa-shield-alt" style="color: #2c3e50;"></i>
+                    <span>Comisarías</span>
+                </div>
+                <div class="layer-item">
+                    <input type="checkbox" id="layer-serenazgo">
+                    <i class="fas fa-car" style="color: #3498db;"></i>
+                    <span>Bases de Serenazgo</span>
+                </div>
+            </div>
+
+            <div class="layer-section">
+                <h3><i class="fas fa-store"></i> Actividad Comercial</h3>
+                <div class="layer-item">
+                    <input type="checkbox" id="layer-mercados">
+                    <i class="fas fa-shopping-basket" style="color: #e67e22;"></i>
+                    <span>Mercados</span>
+                </div>
+                <div class="layer-item">
+                    <input type="checkbox" id="layer-comercio">
+                    <i class="fas fa-shopping-cart" style="color: #95a5a6;"></i>
+                    <span>Zonas Comerciales</span>
+                </div>
+            </div>
+
+            <div class="layer-section">
+                <h3><i class="fas fa-layer-group"></i> Servicios Web</h3>
+                <div class="service-controls">
+                    <label style="font-size: 13px; color: #555;">URL GeoJSON:</label>
+                    <input type="text" id="geojson-url" placeholder="https://ejemplo.com/data.geojson">
+                    <button id="load-geojson"><i class="fas fa-plus"></i> Cargar GeoJSON</button>
+                    
+                    <label style="font-size: 13px; color: #555; margin-top: 10px; display: block;">URL WMS:</label>
+                    <input type="text" id="wms-url" placeholder="https://servidor/wms?">
+                    <input type="text" id="wms-layers" placeholder="Nombre de capa">
+                    <button id="load-wms"><i class="fas fa-plus"></i> Cargar WMS</button>
+                </div>
+            </div>
+        </div>
+
+        <button id="toggle-sidebar">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div id="map"></div>
+
+        <div class="map-controls">
+            <button class="map-btn" id="btn-locate" title="Mi ubicación">
+                <i class="fas fa-crosshairs"></i>
+            </button>
+            <button class="map-btn" id="btn-fullscreen" title="Pantalla completa">
+                <i class="fas fa-expand"></i>
+            </button>
+            <button class="map-btn" id="btn-print" title="Imprimir">
+                <i class="fas fa-print"></i>
+            </button>
+        </div>
+
+        <div id="legend">
+            <h4><i class="fas fa-list"></i> Leyenda</h4>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #e74c3c;"></div>
+                <span>Educación</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #d3f5fa;"></div>
+                <span>Salud</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #16a085;"></div>
+                <span>Áreas Verdes</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #8e44ad;"></div>
+                <span>Cámaras</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #f39c12;"></div>
+                <span>Deportes</span>
+            </div>
+        </div>
+
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Cargando datos...</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script>
+        // ===== CONFIGURACIÓN DE CAPAS =====
+        // Configuración JSON para las capas del visor
+        const layersConfig = [
+            {
+                id: "limites",
+                name: "Límites del Distrito",
+                file: "lim_chorr.geojson",
+                type: "geojson",
+                visible: true,
+                style: {
+                    color: "#3498db",
+                    weight: 3,
+                    opacity: 1,
+                    fillColor: "#3498db",
+                    fillOpacity: 0
+                },
+                category: "base"
+            },
+            {
+                id: "building",
+                name: "Locales Municipales",
+                file: "local_muni.geojson", 
+                type: "geojson",
+                visible: true, 
+                icon: "star", 
+                color: "#9b59b6", 
+                category: "equipamiento" 
+            },
+            {
+                id: "educacion",
+                name: "Centros Educativos",
+                file: "educacion_chorrillos.geojson",
+                type: "geojson",
+                visible: true,
+                icon: "school",
+                color: "#e74c3c",
+                category: "equipamiento"
+            },
+            {
+                id: "salud",
+                name: "Centros de Salud",
+                file: "salud_chorrillos.geojson",
+                type: "geojson",
+                visible: true,
+                icon: "hospital",
+                color: "#27ae60",
+                category: "equipamiento"
+            },
+            {
+                id: "parques",
+                name: "Parques y Áreas Verdes",
+                file: "parques_chorrillos.geojson",
+                type: "geojson",
+                visible: true,
+                icon: "tree",
+                color: "#16a085",
+                category: "equipamiento"
+            },
+            {
+                id: "deportes",
+                name: "Instalaciones Deportivas",
+                file: "deportes_chorrillos.geojson",
+                type: "geojson",
+                visible: true,
+                icon: "futbol",
+                color: "#f39c12",
+                category: "equipamiento"
+            },
+            {
+                id: "camaras",
+                name: "Cámaras de Seguridad",
+                file: "data/camaras_chorrillos.geojson",
+                type: "geojson",
+                visible: true,
+                icon: "video",
+                color: "#8e44ad",
+                category: "seguridad"
+            },
+            {
+                id: "comisarias",
+                name: "Comisarías",
+                file: "comisarias_chorrillos.geojson",
+                type: "geojson",
+                visible: false,
+                icon: "shield-alt",
+                color: "#2c3e50",
+                category: "seguridad"
+            },
+            {
+                id: "serenazgo",
+                name: "Bases de Serenazgo",
+                file: "serenazgo_chorrillos.geojson",
+                type: "geojson",
+                visible: false,
+                icon: "car",
+                color: "#3498db",
+                category: "seguridad"
+            },
+            {
+                id: "mercados",
+                name: "Mercados",
+                file: "mercados_chorrillos.geojson",
+                type: "geojson",
+                visible: false,
+                icon: "shopping-basket",
+                color: "#e67e22",
+                category: "comercial"
+            }
+        ];
+
+        // Inicializar mapa centrado en Chorrillos
+        const map = L.map('map').setView([-12.1694, -77.0128], 14);
+
+        // Capa base de OpenStreetMap
+        const baseLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Capas adicionales
+        const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles © Esri'
+        });
+
+        // Almacenamiento de capas
+        const layers = {};
+        const customLayers = [];
+
+        // ===== FUNCIÓN PARA CREAR ICONOS =====
+        function createIcon(iconName, color) {
+            return L.divIcon({
+                className: 'custom-icon',
+                html: `<div style="background: ${color}; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; box-shadow: 0 2px 5px rgba(0,0,0,0.3);"><i class="fas fa-${iconName}"></i></div>`
+            });
+        }
+
+        // ===== FUNCIÓN PARA CARGAR GEOJSON =====
+        function loadGeoJSON(config) {
+            document.querySelector('.loading').classList.add('active');
+            
+            fetch(config.file)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Error al cargar ${config.file}: ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    let geojsonLayer;
+
+                    // Si tiene estilo definido (para polígonos como límites)
+                    if (config.style) {
+                        geojsonLayer = L.geoJSON(data, {
+                            style: config.style,
+                            onEachFeature: function(feature, layer) {
+                                if (feature.properties) {
+                                    let popupContent = '<div class="popup-content"><h4>' + config.name + '</h4>';
+                                    Object.keys(feature.properties).forEach(key => {
+                                        popupContent += `<p><strong>${key}:</strong> ${feature.properties[key]}</p>`;
+                                    });
+                                    popupContent += '</div>';
+                                    layer.bindPopup(popupContent);
+                                }
+                            }
+                        });
+                    } else {
+                        // Para puntos con iconos
+                        geojsonLayer = L.geoJSON(data, {
+                            pointToLayer: function(feature, latlng) {
+                                return L.marker(latlng, {
+                                    icon: createIcon(config.icon, config.color)
+                                });
+                            },
+                            onEachFeature: function(feature, layer) {
+                                if (feature.properties) {
+                                    let popupContent = '<div class="popup-content"><h4>' + 
+                                        (feature.properties.nombre || feature.properties.name || config.name) + '</h4>';
+                                    Object.keys(feature.properties).forEach(key => {
+                                        if (key !== 'nombre' && key !== 'name') {
+                                            popupContent += `<p><strong>${key}:</strong> ${feature.properties[key]}</p>`;
+                                        }
+                                    });
+                                    popupContent += '</div>';
+                                    layer.bindPopup(popupContent);
+                                }
+                            }
+                        });
+                    }
+
+                    layers[config.id] = geojsonLayer;
+
+                    if (config.visible) {
+                        geojsonLayer.addTo(map);
+                    }
+
+                    // Si es la capa de límites, ajustar el zoom
+                    if (config.id === 'limites') {
+                        map.fitBounds(geojsonLayer.getBounds(), {padding: [50, 50]});
+                    }
+
+                    document.querySelector('.loading').classList.remove('active');
+                    console.log(`✓ Capa ${config.name} cargada exitosamente`);
+                })
+                .catch(error => {
+                    document.querySelector('.loading').classList.remove('active');
+                    console.error(`✗ Error al cargar ${config.name}:`, error);
+                    // Continuar cargando otras capas aunque una falle
+                });
+        }
+
+        // ===== CARGAR TODAS LAS CAPAS CONFIGURADAS =====
+        function initializeLayers() {
+            console.log('Iniciando carga de capas...');
+            layersConfig.forEach(config => {
+                loadGeoJSON(config);
+            });
+        }
+
+        // Inicializar capas al cargar la página
+        setTimeout(initializeLayers, 500);
+
+        // Control de capas
+        document.querySelectorAll('.layer-item input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const layerId = this.id.replace('layer-', '');
+                if (layers[layerId]) {
+                    if (this.checked) {
+                        layers[layerId].addTo(map);
+                    } else {
+                        map.removeLayer(layers[layerId]);
+                    }
+                }
+            });
+        });
+
+        // Toggle sidebar
+        document.getElementById('toggle-sidebar').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+            const icon = this.querySelector('i');
+            icon.className = document.getElementById('sidebar').classList.contains('collapsed') ? 
+                'fas fa-bars' : 'fas fa-times';
+        });
+
+        // Cargar GeoJSON
+        document.getElementById('load-geojson').addEventListener('click', function() {
+            const url = document.getElementById('geojson-url').value;
+            if (!url) {
+                alert('Por favor ingrese una URL válida');
+                return;
+            }
+
+            document.querySelector('.loading').classList.add('active');
+            
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    const geojsonLayer = L.geoJSON(data, {
+                        onEachFeature: function(feature, layer) {
+                            if (feature.properties) {
+                                let popupContent = '<div class="popup-content">';
+                                Object.keys(feature.properties).forEach(key => {
+                                    popupContent += `<p><strong>${key}:</strong> ${feature.properties[key]}</p>`;
+                                });
+                                popupContent += '</div>';
+                                layer.bindPopup(popupContent);
+                            }
+                        }
+                    }).addTo(map);
+                    
+                    customLayers.push(geojsonLayer);
+                    map.fitBounds(geojsonLayer.getBounds());
+                    document.querySelector('.loading').classList.remove('active');
+                    alert('GeoJSON cargado exitosamente');
+                })
+                .catch(error => {
+                    document.querySelector('.loading').classList.remove('active');
+                    alert('Error al cargar GeoJSON: ' + error.message);
+                });
+        });
+
+        // Cargar WMS
+        document.getElementById('load-wms').addEventListener('click', function() {
+            const url = document.getElementById('wms-url').value;
+            const layerName = document.getElementById('wms-layers').value;
+            
+            if (!url || !layerName) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+
+            const wmsLayer = L.tileLayer.wms(url, {
+                layers: layerName,
+                format: 'image/png',
+                transparent: true,
+                attribution: 'WMS Layer'
+            }).addTo(map);
+
+            customLayers.push(wmsLayer);
+            alert('Capa WMS agregada exitosamente');
+        });
+
+        // Mi ubicación
+        document.getElementById('btn-locate').addEventListener('click', function() {
+            map.locate({setView: true, maxZoom: 16});
+        });
+
+        map.on('locationfound', function(e) {
+            L.marker(e.latlng).addTo(map)
+                .bindPopup('Usted está aquí').openPopup();
+        });
+
+        // Pantalla completa
+        document.getElementById('btn-fullscreen').addEventListener('click', function() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        });
+
+        // Imprimir
+        document.getElementById('btn-print').addEventListener('click', function() {
+            window.print();
+        });
+
+        // Búsqueda (simulada)
+        document.getElementById('search-btn').addEventListener('click', function() {
+            const query = document.getElementById('search-input').value;
+            if (query) {
+                alert('Función de búsqueda: ' + query + '\n(Requiere integración con servicio de geocodificación)');
+            }
+        });
+
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('search-btn').click();
+            }
+        });
+
+        // Cambiar capa base
+        let currentBase = 'osm';
+        map.on('baselayerchange', function(e) {
+            currentBase = e.name;
+        });
+    </script>
+</body>
+</html>

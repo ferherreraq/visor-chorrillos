@@ -1,0 +1,165 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.01815,
+          -12.211638
+        ]
+      },
+      "properties": {
+        "Capa": "CAMARAS",
+        "Nombre": "CAM 110",
+        "Ubicacion": "AV. COSTANERA CRUCE LA ESPAÑOLA",
+        "Datos": "Modelo: DH-SD6CE445XAN-HNR Marca:DAHUA Zoom: 45x"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.018356,
+          -12.209878
+        ]
+      },
+      "properties": {
+        "Capa": "CAMARAS",
+        "Nombre": "CAM 111",
+        "Ubicacion": "CA. U-1 CRUCE CA. 37",
+        "Datos": "Modelo: DH-SD5A225XAN-HNR Marca:DAHUA Zoom: 25x"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.024747,
+          -12.177481
+        ]
+      },
+      "properties": {
+        "Capa": "CAMARAS",
+        "Nombre": "CAM 112",
+        "Ubicacion": "JIRON PEDRO MUJICA CUADRA N°1 (MARCAVILCA)",
+        "Datos": "Modelo: DH-SD5A225XAN-HNR Marca:DAHUA Zoom: 25x"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.018904,
+          -12.207639
+        ]
+      },
+      "properties": {
+        "Capa": "CAMARAS",
+        "Nombre": "CAM 113",
+        "Ubicacion": "AV. ALAMEDA SUR CRUCE JR. SAN CRISTOBAL",
+        "Datos": "Modelo: DH-SD5A225XAN-HNR Marca:DAHUA Zoom: 45x"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.016638,
+          -12.209369
+        ]
+      },
+      "properties": {
+        "Capa": "CAMARAS",
+        "Nombre": "CAM 114",
+        "Ubicacion": "LA ESPAÑOLA CRUCE JR. SAN CRISTOBAL",
+        "Datos": "Modelo: DS-2DE4425IW-DE Marca:HIKVISION Zoom: 25x"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.015129,
+          -12.210518
+        ]
+      },
+      "properties": {
+        "Capa": "CAMARAS",
+        "Nombre": "CAM 115",
+        "Ubicacion": "JR. SAN CRISTOBAL CRUCE CA. 33",
+        "Datos": "Modelo: DS-2DE4425IW-DE Marca:HIKVISION Zoom: 25x"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.016277,
+          -12.211286
+        ]
+      },
+      "properties": {
+        "Capa": "CAMARAS",
+        "Nombre": "CAM 116",
+        "Ubicacion": "CA 34 CRUCE CA. FOVIPOL",
+        "Datos": "Modelo: DH-SD5A225XAN-HNR Marca:DAHUA Zoom: 25x"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.015448,
+          -12.207746
+        ]
+      },
+      "properties": {
+        "Capa": "CAMARAS",
+        "Nombre": "CAM 117",
+        "Ubicacion": "LA ESPAÑOLA CRUCE AV. BALLESTAS",
+        "Datos": "Modelo: DS-2DE4425IW-DE Marca:HIKVISION Zoom: 25x"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.013267,
+          -12.209167
+        ]
+      },
+      "properties": {
+        "Capa": "CAMARAS",
+        "Nombre": "CAM 118",
+        "Ubicacion": "AV. ALAMEDA LOS HORIZONTES CRUCE AV. BALLESTAS",
+        "Datos": "Modelo: DH-SD6CE445XAN-HNR Marca:DAHUA Zoom: 45x"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.016717,
+          -12.206695
+        ]
+      },
+      "properties": {
+        "Capa": "CAMARAS",
+        "Nombre": "CAM 119",
+        "Ubicacion": "AV. BALLESTAS CRUCE ANGUILAS",
+        "Datos": "Modelo: DS-2DE4425IW-DE Marca:HIKVISION Zoom: 25x"
+      }
+    }
+  ]
+}
